@@ -1,0 +1,18 @@
+version: '3.8'
+services:
+  # This defines the MySQL database service
+  mysql-db:
+    image: mysql:8.0 # Use a specific version of the MySQL image
+    container_name: transaction-mysql
+    ports:
+      - "3306:3306" # Maps your local port 3306 to the container's port 3306
+    environment:
+      - MYSQL_ROOT_PASSWORD=root # Sets the root password
+      - MYSQL_DATABASE=transaction_db # Creates the database
+      - MYSQL_USER=admin # Creates a dedicated user
+      - MYSQL_PASSWORD=password # Sets the password for the dedicated user
+    volumes:
+      - mysql-data:/var/lib/mysql # Persists database data on your machine
+
+volumes:
+  mysql-data:
